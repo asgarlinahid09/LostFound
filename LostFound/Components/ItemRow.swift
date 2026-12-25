@@ -38,30 +38,24 @@ struct ItemRow: View {
                 }
 
                 Text(subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .secondaryText()
                     .lineLimit(2)
             }
             .multilineTextAlignment(.leading)
 
             Spacer(minLength: 8)
 
-            Text(item.type.title.uppercased())
-                .font(.caption.weight(.bold))
-                .foregroundStyle(item.type.color)
+            Text(item.type.title)
+                .typeTag(item.type)
         }
         .padding(14)
-        .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(AppColors.border, lineWidth: 1)
-        )
+        .outlined(cornerRadius: 14)
         .contentShape(Rectangle())
         .opacity(item.isResolved ? 0.55 : 1)
         .accessibilityElement(children: .combine)
     }
 }
 
-#if DEBUG
 #Preview {
     VStack(spacing: 12) {
         ForEach(PreviewData.items) { item in
@@ -71,4 +65,3 @@ struct ItemRow: View {
     .padding()
     .modelContainer(PreviewData.container)
 }
-#endif

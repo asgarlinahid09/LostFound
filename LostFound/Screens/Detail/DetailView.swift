@@ -76,9 +76,8 @@ struct DetailView: View {
     private var info: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Text(item.type.title.uppercased())
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(item.type.color)
+                Text(item.type.title)
+                    .typeTag(item.type)
 
                 if item.isResolved {
                     ResolvedBadge()
@@ -98,8 +97,7 @@ struct DetailView: View {
                     systemImage: "clock"
                 )
             }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .secondaryText()
 
             Text(item.details)
                 .font(.body)
@@ -118,40 +116,20 @@ struct DetailView: View {
                     viewModel.resolveButtonTitle,
                     systemImage: item.isResolved ? "arrow.uturn.backward" : "checkmark"
                 )
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(item.isResolved ? AppColors.brand : AppColors.found)
-                )
             }
+            .buttonStyle(FilledButtonStyle(color: item.isResolved ? AppColors.brand : AppColors.found))
 
-            Button {
+            Button("Delete") {
                 viewModel.isConfirmingDelete = true
-            } label: {
-                Text("Delete")
-                    .font(.headline)
-                    .foregroundStyle(AppColors.lost)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14)
-                            .stroke(AppColors.lost.opacity(0.4), lineWidth: 1)
-                    )
-                    .contentShape(Rectangle())
             }
+            .buttonStyle(OutlinedButtonStyle(color: AppColors.lost))
         }
-        .buttonStyle(.plain)
     }
 }
 
-#if DEBUG
 #Preview {
     NavigationStack {
         DetailView(item: PreviewData.items[0]) {}
     }
     .modelContainer(PreviewData.container)
 }
-#endif

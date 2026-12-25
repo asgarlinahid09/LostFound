@@ -113,12 +113,10 @@ struct HomeView: View {
     }
 }
 
-#if DEBUG
 #Preview("With items") {
     HomeView()
         .modelContainer(PreviewData.container)
 }
-#endif
 
 #Preview("Empty") {
     HomeView()

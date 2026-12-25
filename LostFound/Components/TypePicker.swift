@@ -33,10 +33,7 @@ struct TypePicker: View {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(isSelected ? type.backgroundColor : Color.clear)
                 )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(isSelected ? type.color : AppColors.border, lineWidth: 1)
-                )
+                .outlined(isSelected ? type.color : AppColors.border)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

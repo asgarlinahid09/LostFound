@@ -20,8 +20,7 @@ struct AddItemView: View {
             VStack(alignment: .leading, spacing: 18) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Type")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .secondaryText()
                     TypePicker(selection: $viewModel.type)
                 }
 
@@ -104,22 +103,12 @@ struct AddItemView: View {
     }
 
     private var saveButton: some View {
-        Button {
+        Button("Save item") {
             if viewModel.save(in: context) {
                 dismiss()
             }
-        } label: {
-            Text("Save item")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(AppColors.brand)
-                )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(FilledButtonStyle())
         .disabled(viewModel.isLoadingPhoto)
         .opacity(viewModel.isLoadingPhoto ? 0.5 : 1)
     }

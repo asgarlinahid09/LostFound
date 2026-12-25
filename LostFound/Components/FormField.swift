@@ -17,17 +17,13 @@ struct FormField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .secondaryText()
 
             TextField(placeholder, text: $text, axis: isMultiline ? .vertical : .horizontal)
                 .lineLimit(isMultiline ? 3...6 : 1...1)
                 .textFieldStyle(.plain)
                 .padding(12)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(error == nil ? AppColors.border : AppColors.lost, lineWidth: 1)
-                )
+                .outlined(error == nil ? AppColors.border : AppColors.lost)
                 .accessibilityLabel(label)
 
             if let error {

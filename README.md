@@ -6,7 +6,7 @@
 
 | Siyahı | Əlavə etmək | Detail |
 |---|---|---|
-| <img src="screenshots/home.png" width="240"> | <img src="screenshots/add.png" width="240"> | <img src="screenshots/detail.png" width="240"> |
+| <img src="Screenshots/home.png" width="240"> | <img src="Screenshots/add.png" width="240"> | <img src="Screenshots/detail.png" width="240"> |
 
 ## Funksiyalar
 
@@ -50,11 +50,14 @@ Səhv basılıbsa, "Mark as active" ilə elan yenidən aktiv olur. Tamam lazıms
 ```
 LostFound/
 ├── App/          Giriş nöqtəsi, SwiftData konteyneri
+├── Screens/
+│   ├── Home/     HomeView, HomeViewModel
+│   ├── AddItem/  AddItemView, AddItemViewModel
+│   └── Detail/   DetailView, DetailViewModel
 ├── Models/       Item, ItemType, ItemFilter
-├── ViewModels/   Home, AddItem, Detail məntiqi
-├── Screens/      Home, AddItem, Detail ekranları
 ├── Components/   ItemRow, SearchBar, FilterChip, FormField və s.
-├── Services/     ItemStore (bazaya yazma), PhotoCompressor
+├── Modifiers/    Təkrar istifadə olunan modifier və button style-lar
+├── Services/     ItemStore (bazaya yazma), PhotoCompressor, PreviewData
 ├── Theme/        Rənglər
 └── Resources/    Assets
 ```

@@ -5,7 +5,6 @@
 //  Created by Nahid Askerli on 24.12.26.
 
 
-#if DEBUG
 import Foundation
 import SwiftData
 
@@ -55,4 +54,3 @@ enum PreviewData {
         }
     }()
 }
-#endif
