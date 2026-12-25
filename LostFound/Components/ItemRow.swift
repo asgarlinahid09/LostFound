@@ -5,60 +5,70 @@
 //  Created by Nahid Askerli on 24.12.26.
 //
 
+import SwiftData
 import SwiftUI
 
 struct ItemRow: View {
-    let image: UIImage
-    let productName: String
-    let address: String
-    let date: Date
+    let item: Item
+
+    private var subtitle: String {
+        let time = item.date.formatted(.relative(presentation: .named))
+        return item.location.isEmpty ? time : "\(item.location) · \(time)"
+    }
+
     var body: some View {
-        HStack(spacing: .infinity) {
-            HStack(spacing: 30) {
-//                Image(uiImage: image)
-                Circle()
-                    .fill(.red)
-                    .frame(width: 16, height: 15)
-                    .background {
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(.gray).opacity(0.4)
-                            .frame(width: 50, height: 50)
-                    }
-                VStack(alignment: .leading) {
-                    Text(productName)
-                        .font(.system(size: 24))
-                        .fontWeight(.bold)
-                    Text(address)
-                        .font(.system(size: 24))
-                    Text(date, style: .date)
-                        .font(.system(size: 24))
-                    
+        HStack(spacing: 12) {
+            RoundedRectangle(cornerRadius: 10)
+                .fill(item.type.backgroundColor)
+                .frame(width: 44, height: 44)
+                .overlay {
+                    Circle()
+                        .fill(item.type.color)
+                        .frame(width: 18, height: 18)
                 }
-                Text("Lost")
-                    .foregroundStyle(.red.opacity(0.8))
-                    .font(.system(size: 24))
-                    .fontWeight(.semibold)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.title)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+
+                if item.isResolved {
+                    ResolvedBadge()
+                }
+
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
             }
+            .multilineTextAlignment(.leading)
+
+            Spacer(minLength: 8)
+
+            Text(item.type.title.uppercased())
+                .font(.caption.weight(.bold))
+                .foregroundStyle(item.type.color)
         }
-        .padding(30)
-        .background(
-            RoundedRectangle(cornerRadius: 20).fill(.gray).opacity(0.2)
+        .padding(14)
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(AppColors.border, lineWidth: 1)
         )
-        
+        .contentShape(Rectangle())
+        .opacity(item.isResolved ? 0.55 : 1)
+        .accessibilityElement(children: .combine)
     }
 }
 
+#if DEBUG
 #Preview {
-    ItemRow(
-        image: .actions,
-        productName: "Airpods",
-        address: "Baku",
-        date: .now
-    )
-    ItemRow(
-        image: .actions,
-        productName: "Black Wallet",
-        address: "Naxchivan",
-        date: .distantPast
-    )
+    VStack(spacing: 12) {
+        ForEach(PreviewData.items) { item in
+            ItemRow(item: item)
+        }
+    }
+    .padding()
+    .modelContainer(PreviewData.container)
 }
+#endif

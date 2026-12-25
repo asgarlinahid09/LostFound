@@ -8,29 +8,31 @@
 import Foundation
 import SwiftData
 
-@Model final class Item {
+@Model
+final class Item {
     var title: String
     var details: String
-    var locations: String
+    var location: String
     var type: ItemType
     var date: Date
     var isResolved: Bool
-    var photoData: Data?
+    @Attribute(.externalStorage) var photoData: Data?
+
     init(
         title: String,
         details: String,
-        locations: String,
+        location: String,
         type: ItemType,
-        date: Date,
-        isResolved: Bool,
-        photoData: Data?
+        date: Date = .now,
+        isResolved: Bool = false,
+        photoData: Data? = nil
     ) {
         self.title = title
         self.details = details
-        self.locations = locations
+        self.location = location
         self.type = type
-        self.date = .now
-        self.isResolved = false
-        self.photoData = nil
+        self.date = date
+        self.isResolved = isResolved
+        self.photoData = photoData
     }
 }
